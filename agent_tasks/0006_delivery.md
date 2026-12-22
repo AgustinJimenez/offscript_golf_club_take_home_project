@@ -1,6 +1,6 @@
 # Delivery
 
-Status: in progress
+Status: done
 
 ## Goal
 
@@ -18,3 +18,4 @@ Prepare what gets sent back.
 - 2026-12-22: README written and `docs/PLAN.md` updated. Clean clone on C: installs, passes `npm run check`, builds and runs.
 - Session 2 chat history cleaned into `docs/chat_history/` (raw copies kept, gitignored). Scanned: only the repo owner name and public addresses remain. Not yet committed or pushed.
 - 2026-12-22: Opus review of README and chat history. Fixed README claims, masked session ids, restored a skipped message.
+- 2026-12-22: pushed to GitHub.

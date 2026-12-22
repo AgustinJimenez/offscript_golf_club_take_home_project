@@ -1,6 +1,6 @@
 # Offscript pairings: plan
 
-Status: **delivery**. App done; see `README.md`.
+Status: **delivered**. App done; see `README.md`.
 
 Source: https://gist.github.com/jbuck94/939e51865d1c5af721600202ce772bdb
 
