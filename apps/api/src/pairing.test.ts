@@ -60,6 +60,7 @@ describe("pair with the fixtures", () => {
   it("warns about the distant group", () => {
     const [warning, ...others] = ofType(result, "distant_group");
     expect(others).toEqual([]);
+    expect(warning?.message).toContain("do not live in neighboring regions");
     expect(warning?.message).toContain("North Shore");
     expect(warning?.message).toContain("South Shore");
   });

@@ -236,7 +236,7 @@ function warnings(groups: Member[][], members: Member[], regions: Region[], hops
       const pairs = distant.map(([a, b]) => `${describe(a)} and ${describe(b)}`).join("; ");
       found.push({
         type: "distant_group",
-        message: `${label} has members two or more hops apart: ${pairs}.`,
+        message: `${label} has members who do not live in neighboring regions: ${pairs}.`,
         memberIds: [...new Set(distant.flat().map((m) => m.id))],
       });
     }
