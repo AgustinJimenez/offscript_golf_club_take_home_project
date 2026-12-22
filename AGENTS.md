@@ -1,0 +1,24 @@
+# Agent rules
+
+Take-home challenge: generate and display monthly golf foursomes. Full plan in `docs/PLAN.md`.
+
+## Way of working
+
+- Investigate and plan first. Do not write app code until the user says so.
+- Every task has a file in `agent_tasks/`, named `0001_short_name.md`, `0002_...`.
+- Keep the task file up to date: status, investigation, decisions, progress.
+- Append a short entry to `docs/CHAT_LOG.md` after each meaningful step. No commands or command output.
+- Git is in use. Commit or push only when the user asks.
+- Never add Claude or any AI as author or co-author of commits or PRs: no `Co-Authored-By`, `Claude-Session` or "Generated with" lines.
+- Keep it simple. The user has to explain and change this code live.
+
+## Stack
+
+- TypeScript, npm workspaces, no Turborepo.
+- `apps/api`: Express, pairing logic, Vitest.
+- `apps/web`: React, Vite, Tailwind.
+- `packages/shared`: shared types.
+
+## Pairing rules
+
+Priority on conflict: `women_only` > everyone placed > proximity > foursomes. Handicap is only a tiebreaker.
