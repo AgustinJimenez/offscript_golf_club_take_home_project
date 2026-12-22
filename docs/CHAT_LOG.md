@@ -36,3 +36,4 @@ Brief summary of the conversation with the AI (Claude Code). Commands and their 
 - **Translations:** started. The API will send codes and values; the page builds the text with react-i18next.
 - Translations done and checked in the browser. Not committed yet.
 - Fixed the translation review findings, tests first.
+- Chat history of session 2 extended to the translations work.
