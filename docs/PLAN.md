@@ -1,6 +1,6 @@
 # Offscript pairings: plan
 
-Status: **building**. Workspace setup done; pairing logic done, API next.
+Status: **delivery**. App done; see `README.md`.
 
 Source: https://gist.github.com/jbuck94/939e51865d1c5af721600202ce772bdb
 
@@ -101,7 +101,7 @@ Left out: Turborepo, Next.js and TanStack. One page with one request doesn't nee
 ## 6. Current state of the folder
 
 - npm workspaces set up (`apps/api`, `apps/web`, `packages/shared`) with ESLint, Prettier and strict TypeScript.
-- Pairing logic and its tests are done. The API still only has a health endpoint, and the page shows it. API next.
+- Pairing logic, API and web page are done, with tests.
 - Git repo on GitHub, branch `main`.
 
 Tasks and progress are tracked in `agent_tasks/`.

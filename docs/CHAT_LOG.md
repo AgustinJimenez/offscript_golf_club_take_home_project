@@ -28,3 +28,7 @@ Brief summary of the conversation with the AI (Claude Code). Commands and their 
 - **Web page:** warnings and group cards built as sketched, checked in the browser at desktop and phone width.
 - Distance warning reworded in plain words (no "hops"). Web page done; Opus review of API and page next.
 - Fixed the three small review findings (month format, missing name, warning list keys), tests first for the first two.
+- **Delivery:** README written, plan updated, clean install checked. Dev servers stopped.
+- Added the cleaned history of the second session. README and history wait for review before commit and push.
+- Fixed remaining typos in both histories and rebuilt session 2 up to the delivery commit.
+- Reviewed the README and chat history, then fixed what was found. Waiting for the push.
