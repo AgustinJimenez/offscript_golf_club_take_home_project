@@ -40,13 +40,14 @@ function validate(members: Member[], regions: Region[]) {
   }
 
   const seen = new Set<string>();
-  for (const { id, region, gender, groupPreference, handicap } of members) {
+  for (const { id, name, region, gender, groupPreference, handicap } of members) {
     const fail = (problem: string) => {
       throw new Error(`Member ${id}: ${problem}`);
     };
     if (typeof id !== "string" || id === "") fail("id must be a non-empty string");
     if (seen.has(id)) fail("duplicate id");
     seen.add(id);
+    if (typeof name !== "string" || name === "") fail("name must be a non-empty string");
     if (!links.has(region)) fail(`unknown region "${region}"`);
     if (!["male", "female"].includes(gender)) fail(`unknown gender "${gender}"`);
     if (!["any", "women_only"].includes(groupPreference)) {

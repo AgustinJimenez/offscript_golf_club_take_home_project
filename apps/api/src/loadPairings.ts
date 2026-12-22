@@ -23,6 +23,9 @@ export async function loadPairings(dir: string): Promise<PairingsResponse> {
   if (typeof month !== "string" || !Array.isArray(members)) {
     throw new Error('members.json needs "month" and "members"');
   }
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
+    throw new Error('members.json "month" must look like "2027-04"');
+  }
   const { regions } = ((await readJson(dir, "regions.json")) ?? {}) as { regions?: Region[] };
   if (!Array.isArray(regions)) throw new Error('regions.json needs "regions"');
 

@@ -150,6 +150,8 @@ describe("pair rejects bad data", () => {
     ["handicap", { handicap: undefined }],
     ["handicap", { handicap: "12" }],
     ["women_only", { gender: "male", groupPreference: "women_only" }],
+    ["name", { name: undefined }],
+    ["name", { name: "" }],
   ])("bad %s", (word, extra) => {
     expect(() => pair([member("m1", extra as Partial<Member>)], regions)).toThrow(word);
   });

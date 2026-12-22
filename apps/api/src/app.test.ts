@@ -50,6 +50,12 @@ describe("GET /api/pairings", () => {
     ["a missing file", undefined, "Could not read members.json"],
     ["broken JSON", "{ nope", "members.json is not valid JSON"],
     ["no member list", '{ "month": "2027-04" }', 'members.json needs "month" and "members"'],
+    ["a month in words", '{ "month": "April 2027", "members": [] }', '"month" must look like'],
+    [
+      "a month that does not exist",
+      '{ "month": "2027-13", "members": [] }',
+      '"month" must look like',
+    ],
     [
       "bad member data",
       JSON.stringify({ month: "2027-04", members: [{ ...member, groupPreference: "any" }] }),
