@@ -34,4 +34,5 @@ Take-home challenge: generate and display monthly golf foursomes. Full plan in `
 
 ## Pairing rules
 
-Priority on conflict: `women_only` > everyone placed > proximity > foursomes. Handicap is only a tiebreaker.
+Priority on conflict: `women_only` > everyone placed > groups of at least 3 > as few groups as possible > proximity > handicap.
+Handicap only breaks ties. A group with members two or more hops apart is flagged with a warning.

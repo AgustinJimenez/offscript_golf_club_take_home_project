@@ -18,3 +18,9 @@ Brief summary of the conversation with the AI (Claude Code). Commands and their 
 - **Review:** checked the project before building. Checks pass. Found that the fixtures force either a two-hop women-only group or a twosome.
 - **History:** copied the first session into `docs/chat_history/`, with typos fixed and private data masked. Unedited originals stay out of git.
 - **Setup review:** ran both apps, checked the page in a browser and walked through the setup.
+- **Decision:** groups of at least 3, so one group has members two hops apart, shown to the organizer as a warning. Checked every option first.
+- **Pairing logic:** written tests first; all pass. Strengthened one test that would not have caught a missing handicap counted as 0.
+- **Review:** asked an Opus reviewer to check the pairing logic. Fixtures are correct; it found two bugs on other data and weak test coverage.
+- **Fixes:** fixed the review findings with failing tests first and reworded the rule priority to match the code.
+- **Review, round 2:** no serious problems; two medium ones, mostly claims that went further than the code.
+- **Fixes, round 2:** corrected the overstated claims, added a missing test and clearer input errors. Stopped reviewing: nothing serious left.

@@ -1,6 +1,6 @@
 # Offscript pairings: plan
 
-Status: **investigating and planning**. Stack agreed; pairing rules still open.
+Status: **building**. Workspace setup done; pairing logic done, API next.
 
 Source: https://gist.github.com/jbuck94/939e51865d1c5af721600202ce772bdb
 
@@ -53,7 +53,7 @@ Month `2027-04`, 22 members.
 
 - [x] Group sizes for 22: 4,4,4,4,3,3, or something else?
 - [x] What does "near" mean: same region, then neighbors? Is two hops ever acceptable?
-- [x] When rules conflict, which wins? Proposal: women_only > everyone placed > proximity > foursomes.
+- [x] When rules conflict, which wins? First proposal: women_only > everyone placed > proximity > foursomes (reworded in section 5).
 - [x] Should handicap affect grouping at all?
 - [x] Should women with `any` be preferred for filling the women-only group?
 - [x] How are data problems shown to the organizer?
@@ -69,6 +69,8 @@ From https://offscriptgolfclub.com/faq and the league pages. This is background,
 - Lady Links is a women's league. Social Circuit is mixed, and one FAQ answer requires at least one guy and one girl per group.
 - Nothing found on odd numbers or avoiding repeat pairings.
 
+Rechecked for group size (league and membership pages): nothing on odd numbers, threesomes or distance limits. Classic Tour only says a round needs one other member, so two players is a valid round there.
+
 What it suggests (our inference):
 
 - Skill level matters to the club, so handicap as a tiebreaker is reasonable.
@@ -77,12 +79,13 @@ What it suggests (our inference):
 
 ## 5. Decisions
 
-**Rule priority** when rules conflict: `women_only` > everyone placed > proximity > foursomes. Handicap is only a tiebreaker.
+**Rule priority** when rules conflict: `women_only` > everyone placed > groups of at least 3 > as few groups as possible > proximity > handicap. So with three members in each of four regions, the result is three mixed foursomes, not four local threesomes.
 
 **Algorithm:** score each arrangement with penalties; build groups greedily, then swap members while the score improves. Replaces the draft's random search.
 
 - Group sizes for 22: 4,4,4,4,3,3.
-- Women with `any` can join a women-only group; the score decides.
+- Groups have at least 3 members, and this outranks proximity. With the fixtures that forces one group with members two hops apart (North Shore and South Shore women); it is flagged with a warning. A twosome would avoid it, but the task asks for foursomes where possible.
+- Women with `any` can join a women-only group: several numbers are tried, up to one extra group's worth, and the best result kept.
 - Data problems are shown to the organizer as warnings above the groups.
 
 **Stack** (one repo, npm workspaces):
@@ -98,7 +101,7 @@ Left out: Turborepo, Next.js and TanStack. One page with one request doesn't nee
 ## 6. Current state of the folder
 
 - npm workspaces set up (`apps/api`, `apps/web`, `packages/shared`) with ESLint, Prettier and strict TypeScript.
-- Only placeholder code: a health endpoint and a page that shows it. Pairing logic is next.
+- Pairing logic and its tests are done. The API still only has a health endpoint, and the page shows it. API next.
 - Git repo on GitHub, branch `main`.
 
 Tasks and progress are tracked in `agent_tasks/`.
@@ -107,3 +110,13 @@ Tasks and progress are tracked in `agent_tasks/`.
 
 - AI got wrong: started writing code before the task and approach had been discussed.
 - AI got wrong: added AI credit lines to the first commit, which I did not want. The commit was rewritten.
+
+For the README, tradeoffs:
+
+- Greedy plus swaps does not always find the best arrangement on other data; it does for this month.
+- Large clubs get slow: about 5 to 15 s for 400 members, and 500 can take over a minute.
+- On other data, trying more women in women-only groups can give shorter drives; the limit keeps it fast.
+
+For the README, what the AI got wrong:
+
+- The first pairing code made avoidable groups of 1 or 2 on some data, and its tests passed with the swap step removed. An independent review found both.
