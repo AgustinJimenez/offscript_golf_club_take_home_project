@@ -42,3 +42,4 @@ Brief summary of the conversation with the AI (Claude Code). Commands and their 
 - Moved the error box into its own `ErrorMessage` component, tests first.
 - Reorganized the web components with atomic design.
 - Added an endpoint dictionary, a fetch client and TanStack Query.
+- Final review by two Opus agents (code, UI). Fixed: untested error box, status check in the fetch helper, speed test limit, long names on phones, leftovers, outdated doc lines.

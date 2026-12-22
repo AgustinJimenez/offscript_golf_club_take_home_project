@@ -13,6 +13,11 @@ describe("getJson", () => {
     expect(await getJson("/api/anything")).toEqual({ month: "2027-04" });
   });
 
+  it("returns a successful body even if it has a code field", async () => {
+    answer('{"code":"abc"}');
+    expect(await getJson("/api/anything")).toEqual({ code: "abc" });
+  });
+
   it("throws what the API says went wrong", async () => {
     answer('{"code":"bad_month","params":{}}', 500);
     const error = await failure();

@@ -1,12 +1,11 @@
 import type { Member } from "@offscript/shared";
 import { useTranslation } from "react-i18next";
-import "../../i18n";
 
 export function PlayerRow({ member, regionName }: { member: Member; regionName: string }) {
   const { t } = useTranslation();
   return (
     <li className="flex items-baseline justify-between gap-3 py-2">
-      <div>
+      <div className="min-w-0 wrap-anywhere">
         <p className="font-medium">{member.name}</p>
         <p className="text-sm text-gray-500">{regionName}</p>
       </div>

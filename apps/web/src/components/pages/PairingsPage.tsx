@@ -1,8 +1,6 @@
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { RequestError } from "../../api/client";
 import { usePairings } from "../../api/pairings";
-import "../../i18n";
 import { ErrorMessage } from "../molecules/ErrorMessage";
 import { PairingsView } from "../organisms/PairingsView";
 import { PageLayout } from "../templates/PageLayout";
@@ -10,10 +8,6 @@ import { PageLayout } from "../templates/PageLayout";
 export function PairingsPage() {
   const { t } = useTranslation();
   const { data, error, isPending } = usePairings();
-
-  useEffect(() => {
-    document.title = t("app.title");
-  }, [t]);
 
   return (
     <PageLayout title={t("app.title")}>

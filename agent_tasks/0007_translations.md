@@ -8,7 +8,7 @@ No hardcoded user-facing text: a translation library, with English only for now.
 
 ## Decisions
 
-- react-i18next in the web app. All wording is in `apps/web/src/en.ts`.
+- react-i18next in the web app. All wording is in `apps/web/src/i18n/en.ts`.
 - The API sends codes and values, not sentences, for warnings and errors.
 - `en.ts`, not JSON, so the typecheck catches an error code without text.
 - Server console logs are not translated.

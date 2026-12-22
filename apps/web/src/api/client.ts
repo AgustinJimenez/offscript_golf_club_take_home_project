@@ -13,8 +13,8 @@ export class RequestError extends Error {
 export async function getJson<T>(url: string): Promise<T> {
   const res = await fetch(url);
   // When the API is down, the dev proxy answers with an empty body.
-  const body = (await res.json().catch(() => null)) as T | ApiError | null;
-  if (body && typeof body === "object" && "code" in body) throw new RequestError(body as ApiError);
-  if (!res.ok || !body) throw new RequestError(null);
-  return body as T;
+  const body = (await res.json().catch(() => null)) as unknown;
+  if (res.ok && body) return body as T;
+  const reason = body && typeof body === "object" && "code" in body ? (body as ApiError) : null;
+  throw new RequestError(reason);
 }

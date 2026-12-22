@@ -33,6 +33,7 @@ describe("PairingsView", () => {
   it("shows warnings above the groups", () => {
     const warning = html.indexOf("Name b has no handicap.");
     expect(warning).toBeGreaterThan(-1);
+    expect(html).toContain("Warnings");
     expect(warning).toBeLessThan(html.indexOf("Group 1"));
   });
 

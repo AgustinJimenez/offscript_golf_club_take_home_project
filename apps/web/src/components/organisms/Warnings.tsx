@@ -15,7 +15,7 @@ export function Warnings({ warnings }: { warnings: Warning[] }) {
   return (
     <Alert tone="warning">
       <h2 className="font-semibold">{t("warnings.title")}</h2>
-      <ul className="mt-1 list-disc pl-5 text-sm">
+      <ul className="mt-1 list-disc pl-5 text-sm wrap-anywhere">
         {warnings.map((warning, index) => (
           <li key={index}>{text(warning)}</li>
         ))}

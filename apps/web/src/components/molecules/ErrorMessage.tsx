@@ -1,6 +1,5 @@
 import type { ApiError } from "@offscript/shared";
 import { useTranslation } from "react-i18next";
-import "../../i18n";
 import { errorText } from "../../i18n/errorText";
 import { Alert } from "../atoms/Alert";
 

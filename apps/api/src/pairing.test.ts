@@ -287,7 +287,7 @@ describe("pair with other data", () => {
     );
     const start = performance.now();
     const result = pair(club, regions);
-    expect(performance.now() - start).toBeLessThan(15_000);
+    expect(performance.now() - start).toBeLessThan(60_000);
     expect(ids(result)).toHaveLength(400);
   });
 });

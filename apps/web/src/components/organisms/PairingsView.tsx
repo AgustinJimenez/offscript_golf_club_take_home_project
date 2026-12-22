@@ -1,6 +1,5 @@
 import type { PairingsResponse } from "@offscript/shared";
 import { useTranslation } from "react-i18next";
-import "../../i18n";
 import { GroupCard } from "./GroupCard";
 import { Warnings } from "./Warnings";
 

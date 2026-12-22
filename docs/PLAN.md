@@ -114,7 +114,7 @@ Tasks and progress are tracked in `agent_tasks/`.
 For the README, tradeoffs:
 
 - Greedy plus swaps does not always find the best arrangement on other data; it does for this month.
-- Large clubs get slow: about 5 to 15 s for 400 members, and 500 can take over a minute.
+- Large clubs get slow: about 5 to 20 s for 400 members, and 500 can take over a minute.
 - On other data, trying more women in women-only groups can give shorter drives; the limit keeps it fast.
 
 For the README, what the AI got wrong:
