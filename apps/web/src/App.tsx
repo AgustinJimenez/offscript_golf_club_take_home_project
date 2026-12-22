@@ -1,23 +1,9 @@
-import type { ApiError, PairingsResponse } from "@offscript/shared";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { errorText } from "./errorText";
+import { fetchPairings, type State } from "./features/pairings/fetchPairings";
+import { PairingsView } from "./features/pairings/PairingsView";
 import "./i18n";
-import { PairingsView } from "./PairingsView";
-
-type State =
-  | { status: "loading" }
-  | { status: "error"; error: ApiError | null }
-  | { status: "ready"; data: PairingsResponse };
-
-async function fetchPairings(): Promise<State> {
-  const res = await fetch("/api/pairings");
-  // When the API is down, the dev proxy answers with an empty body.
-  const body = (await res.json().catch(() => null)) as PairingsResponse | ApiError | null;
-  if (body && "code" in body) return { status: "error", error: body };
-  if (!res.ok || !body) return { status: "error", error: null };
-  return { status: "ready", data: body };
-}
+import { errorText } from "./i18n/errorText";
 
 export function App() {
   const { t } = useTranslation();

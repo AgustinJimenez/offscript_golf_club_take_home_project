@@ -38,3 +38,4 @@ Brief summary of the conversation with the AI (Claude Code). Commands and their 
 - Fixed the translation review findings, tests first.
 - Chat history of session 2 extended to the translations work.
 - Removed the chat history files with commands and output; the conversation-only files remain.
+- Grouped the web code into `features/pairings` and `i18n`. No behavior change.

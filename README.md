@@ -42,13 +42,13 @@ There are no browser end-to-end tests.
 
 ## Where things are
 
-| Path                            | Contents                                |
-| ------------------------------- | --------------------------------------- |
-| `apps/api/src/pairing.ts`       | Pairing logic and data checks           |
-| `apps/api/src/loadPairings.ts`  | Reads the data files (on every request) |
-| `apps/web/src/PairingsView.tsx` | Warnings and group cards                |
-| `apps/web/src/en.ts`            | All the wording (react-i18next)         |
-| `packages/shared`               | Types used by both                      |
+| Path                              | Contents                                |
+| --------------------------------- | --------------------------------------- |
+| `apps/api/src/pairing.ts`         | Pairing logic and data checks           |
+| `apps/api/src/loadPairings.ts`    | Reads the data files (on every request) |
+| `apps/web/src/features/pairings/` | Warnings and group cards                |
+| `apps/web/src/i18n/en.ts`         | All the wording (react-i18next)         |
+| `packages/shared`                 | Types used by both                      |
 
 Stack: TypeScript, Express, React, Vite, Tailwind, react-i18next, Vitest, npm workspaces.
 
