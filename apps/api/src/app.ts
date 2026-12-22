@@ -1,4 +1,4 @@
-import type { ApiError, Health } from "@offscript/shared";
+import { endpoints, type ApiError, type Health } from "@offscript/shared";
 import express from "express";
 import { fileURLToPath } from "node:url";
 import { DataError } from "./dataError";
@@ -9,13 +9,13 @@ const defaultFixtures = fileURLToPath(new URL("../../../fixtures", import.meta.u
 export function createApp(fixtures = defaultFixtures) {
   const app = express();
 
-  app.get("/api/health", (_req, res) => {
+  app.get(endpoints.health, (_req, res) => {
     const body: Health = { status: "ok" };
     res.json(body);
   });
 
   // The files are read on every request, so edits to the data show up on reload.
-  app.get("/api/pairings", async (_req, res) => {
+  app.get(endpoints.pairings, async (_req, res) => {
     try {
       res.json(await loadPairings(fixtures));
     } catch (error) {

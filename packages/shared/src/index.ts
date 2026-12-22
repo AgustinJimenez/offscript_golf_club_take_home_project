@@ -1,3 +1,9 @@
+/** Every API path, so that the API and the web app cannot disagree on one. */
+export const endpoints = {
+  health: "/api/health",
+  pairings: "/api/pairings",
+} as const;
+
 /** Response of `GET /api/health`. */
 export interface Health {
   status: "ok";

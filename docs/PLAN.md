@@ -96,7 +96,7 @@ What it suggests (our inference):
 | `apps/web` | React, Vite, Tailwind |
 | `packages/shared` | Types used by both |
 
-Left out: Turborepo, Next.js and TanStack. One page with one request doesn't need them, and backend and frontend stay separate.
+Left out: Turborepo and Next.js, so that backend and frontend stay separate. TanStack Query was first left out too; it was added later to show how data fetching would grow.
 
 ## 6. Current state of the folder
 

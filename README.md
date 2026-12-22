@@ -46,11 +46,12 @@ There are no browser end-to-end tests.
 | ------------------------------ | --------------------------------------- |
 | `apps/api/src/pairing.ts`      | Pairing logic and data checks           |
 | `apps/api/src/loadPairings.ts` | Reads the data files (on every request) |
+| `apps/web/src/api/`            | Requests, one hook per endpoint         |
 | `apps/web/src/components/`     | The page, in atomic design levels       |
 | `apps/web/src/i18n/en.ts`      | All the wording (react-i18next)         |
 | `packages/shared`              | Types used by both                      |
 
-Stack: TypeScript, Express, React, Vite, Tailwind, react-i18next, Vitest, npm workspaces.
+Stack: TypeScript, Express, React, Vite, Tailwind, react-i18next, TanStack Query, Vitest, npm workspaces.
 
 The API returns warnings and errors as codes with values, and the page writes the sentences. It is English only for now.
 

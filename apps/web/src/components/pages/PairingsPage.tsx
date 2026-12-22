@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { fetchPairings, type State } from "../../api/fetchPairings";
+import { RequestError } from "../../api/client";
+import { usePairings } from "../../api/pairings";
 import "../../i18n";
 import { ErrorMessage } from "../molecules/ErrorMessage";
 import { PairingsView } from "../organisms/PairingsView";
@@ -8,13 +9,7 @@ import { PageLayout } from "../templates/PageLayout";
 
 export function PairingsPage() {
   const { t } = useTranslation();
-  const [state, setState] = useState<State>({ status: "loading" });
-
-  useEffect(() => {
-    fetchPairings()
-      .then(setState)
-      .catch(() => setState({ status: "error", error: null }));
-  }, []);
+  const { data, error, isPending } = usePairings();
 
   useEffect(() => {
     document.title = t("app.title");
@@ -22,9 +17,9 @@ export function PairingsPage() {
 
   return (
     <PageLayout title={t("app.title")}>
-      {state.status === "loading" && <p className="text-gray-600">{t("app.loading")}</p>}
-      {state.status === "error" && <ErrorMessage error={state.error} />}
-      {state.status === "ready" && <PairingsView data={state.data} />}
+      {isPending && <p className="text-gray-600">{t("app.loading")}</p>}
+      {error && <ErrorMessage error={error instanceof RequestError ? error.body : null} />}
+      {data && <PairingsView data={data} />}
     </PageLayout>
   );
 }
