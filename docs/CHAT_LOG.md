@@ -24,3 +24,4 @@ Brief summary of the conversation with the AI (Claude Code). Commands and their 
 - **Fixes:** fixed the review findings with failing tests first and reworded the rule priority to match the code.
 - **Review, round 2:** no serious problems; two medium ones, mostly claims that went further than the code.
 - **Fixes, round 2:** corrected the overstated claims, added a missing test and clearer input errors. Stopped reviewing: nothing serious left.
+- **API:** `GET /api/pairings` done, tests first. It also returns the regions so the page can show their names.

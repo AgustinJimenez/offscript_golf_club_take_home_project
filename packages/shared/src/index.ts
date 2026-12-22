@@ -32,3 +32,14 @@ export interface Pairings {
   groups: Group[];
   warnings: Warning[];
 }
+
+/** Response of `GET /api/pairings`. */
+export interface PairingsResponse extends Pairings {
+  month: string;
+  regions: Region[];
+}
+
+/** Body of a failed request. */
+export interface ApiError {
+  error: string;
+}
