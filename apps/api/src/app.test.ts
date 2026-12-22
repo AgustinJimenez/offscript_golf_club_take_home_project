@@ -47,24 +47,27 @@ describe("GET /api/pairings", () => {
 
   const member = { id: "m1", name: "A", region: "cape_cod", handicap: 1, gender: "male" };
   it.each([
-    ["a missing file", undefined, "Could not read members.json"],
-    ["broken JSON", "{ nope", "members.json is not valid JSON"],
-    ["no member list", '{ "month": "2027-04" }', 'members.json needs "month" and "members"'],
-    ["a month in words", '{ "month": "April 2027", "members": [] }', '"month" must look like'],
-    [
-      "a month that does not exist",
-      '{ "month": "2027-13", "members": [] }',
-      '"month" must look like',
-    ],
+    ["a missing file", undefined, "unreadable_file", { file: "members.json" }],
+    ["broken JSON", "{ nope", "invalid_json", { file: "members.json" }],
+    ["no member list", '{ "month": "2027-04" }', "missing_members", {}],
+    ["a month in words", '{ "month": "April 2027", "members": [] }', "bad_month", {}],
+    ["a month that does not exist", '{ "month": "2027-13", "members": [] }', "bad_month", {}],
     [
       "bad member data",
       JSON.stringify({ month: "2027-04", members: [{ ...member, groupPreference: "any" }] }),
-      'unknown region "cape_cod"',
+      "unknown_region",
+      { id: "m1", value: "cape_cod" },
     ],
-  ])("explains %s", async (_, content, message) => {
+    [
+      "an unexpected failure",
+      '{ "month": "2027-04", "members": [null] }',
+      "unknown",
+      { message: expect.stringMatching(/^Cannot /) as string },
+    ],
+  ])("explains %s", async (_, content, code, params) => {
     const { status, body } = await get("/api/pairings", await fixturesWith(content));
     expect(status).toBe(500);
-    expect((body as ApiError).error).toContain(message);
+    expect(body as ApiError).toEqual({ code, params });
   });
 });
 

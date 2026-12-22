@@ -26,6 +26,16 @@ const womenOnlyRespected = (result: Pairings) =>
     .filter((g) => g.members.some((m) => m.groupPreference === "women_only"))
     .every((g) => g.members.every((m) => m.gender === "female"));
 
+/** What `pair` throws, so that a test can check its code and values. */
+const failure = (run: () => unknown) => {
+  try {
+    run();
+  } catch (error) {
+    return error;
+  }
+  return undefined;
+};
+
 /** Fixture regions only reach two hops between these pairs (and three from Worcester). */
 const oneHop = (a: string, b: string) =>
   a === b || regions.some((r) => r.id === a && r.neighbors.includes(b));
@@ -58,16 +68,30 @@ describe("pair with the fixtures", () => {
   });
 
   it("warns about the distant group", () => {
-    const [warning, ...others] = ofType(result, "distant_group");
-    expect(others).toEqual([]);
-    expect(warning?.message).toContain("do not live in neighboring regions");
-    expect(warning?.message).toContain("North Shore");
-    expect(warning?.message).toContain("South Shore");
+    expect(ofType(result, "distant_group")).toEqual([
+      {
+        type: "distant_group",
+        group: 2,
+        pairs: [
+          {
+            first: "Sarah Kelleher",
+            firstRegion: "North Shore",
+            second: "Megan Donovan",
+            secondRegion: "South Shore",
+          },
+        ],
+        memberIds: ["m_007", "m_015"],
+      },
+    ]);
   });
 
   it("warns about the missing handicap and the lone region", () => {
     expect(ofType(result, "missing_handicap").map((w) => w.memberIds)).toEqual([["m_009"]]);
     expect(ofType(result, "lone_region").map((w) => w.memberIds)).toEqual([["m_021"]]);
+    expect(ofType(result, "missing_handicap")).toMatchObject([{ name: "Jake Lombardi" }]);
+    expect(ofType(result, "lone_region")).toMatchObject([
+      { name: "Dave Pelletier", region: "Worcester" },
+    ]);
   });
 
   it("gives the same result whatever order members arrive in", () => {
@@ -145,41 +169,67 @@ describe("pair prefers fewer groups", () => {
 
 describe("pair rejects bad data", () => {
   it.each([
-    ["gender", { gender: "Female" }],
-    ["groupPreference", { groupPreference: "Women_only" }],
-    ["handicap", { handicap: undefined }],
-    ["handicap", { handicap: "12" }],
-    ["women_only", { gender: "male", groupPreference: "women_only" }],
-    ["name", { name: undefined }],
-    ["name", { name: "" }],
-  ])("bad %s", (word, extra) => {
-    expect(() => pair([member("m1", extra as Partial<Member>)], regions)).toThrow(word);
+    ["unknown_gender", { gender: "Female" }, { id: "m1", value: "Female" }],
+    ["unknown_preference", { groupPreference: "Women_only" }, { value: "Women_only" }],
+    ["bad_handicap", { handicap: undefined }, { id: "m1" }],
+    ["bad_handicap", { handicap: "12" }, { id: "m1" }],
+    ["women_only_gender", { gender: "male", groupPreference: "women_only" }, { id: "m1" }],
+    ["bad_name", { name: undefined }, { id: "m1" }],
+    ["bad_name", { name: "" }, { id: "m1" }],
+    ["unknown_region", { region: "cape_cod" }, { id: "m1", value: "cape_cod" }],
+  ])("%s", (code, extra, params) => {
+    const run = () => pair([member("m1", extra as Partial<Member>)], regions);
+    expect(failure(run)).toMatchObject({ code, params });
   });
 
   it.each([undefined, "", 7])("a member id of %s", (id) => {
-    expect(() => pair([member("m1", { id } as Partial<Member>)], regions)).toThrow("id");
+    const run = () => pair([member("m1", { id } as Partial<Member>)], regions);
+    expect(failure(run)).toMatchObject({ code: "bad_id" });
+  });
+
+  it("a duplicate member id", () => {
+    const run = () => pair([member("m1"), member("m1")], regions);
+    expect(failure(run)).toMatchObject({ code: "duplicate_id", params: { id: "m1" } });
   });
 
   it("a region without a neighbors list", () => {
     const bad = [{ id: "boston", name: "Boston" }] as Region[];
-    expect(() => pair([member("m1")], bad)).toThrow("has no neighbors list");
+    expect(failure(() => pair([member("m1")], bad))).toMatchObject({
+      code: "no_neighbors",
+      params: { region: "boston" },
+    });
   });
 
   it("a duplicate region", () => {
-    expect(() => pair([member("m1")], [...regions, regions[0]!])).toThrow("Duplicate region");
+    const run = () => pair([member("m1")], [...regions, regions[0]!]);
+    expect(failure(run)).toMatchObject({
+      code: "duplicate_region",
+      params: { region: regions[0]!.id },
+    });
+  });
+
+  it("a region without an id, which still gets a value for the message", () => {
+    const bad = [{ name: "Boston" }] as Region[];
+    expect(failure(() => pair([member("m1")], bad))).toMatchObject({
+      params: { region: "undefined" },
+    });
   });
 
   it.each([
     [
       "one-way",
+      "cape",
       [
         { id: "boston", name: "Boston", neighbors: ["cape"] },
         { id: "cape", name: "Cape", neighbors: [] },
       ],
     ],
-    ["unknown", [{ id: "boston", name: "Boston", neighbors: ["nowhere"] }]],
-  ])("a %s neighbor link", (_, bad) => {
-    expect(() => pair([member("m1")], bad)).toThrow("neighbor");
+    ["unknown", "nowhere", [{ id: "boston", name: "Boston", neighbors: ["nowhere"] }]],
+  ])("a %s neighbor link", (_, neighbor, bad) => {
+    expect(failure(() => pair([member("m1")], bad))).toMatchObject({
+      code: "bad_neighbor",
+      params: { region: "boston", neighbor },
+    });
   });
 });
 
@@ -210,14 +260,7 @@ describe("pair with other data", () => {
     expect(ids(result)).toHaveLength(8);
     expect(womenOnlyRespected(result)).toBe(true);
     expect(ofType(result, "small_group").map((w) => w.memberIds)).toEqual([["w1", "w2"]]);
-  });
-
-  it("rejects an unknown region", () => {
-    expect(() => pair([member("m1", { region: "cape_cod" })], regions)).toThrow("cape_cod");
-  });
-
-  it("rejects a duplicate member id", () => {
-    expect(() => pair([member("m1"), member("m1")], regions)).toThrow("m1");
+    expect(ofType(result, "small_group")).toMatchObject([{ count: 2 }]);
   });
 
   it("keeps as few groups as possible, even if threesomes would be closer", () => {

@@ -22,11 +22,21 @@ export interface Group {
   members: Member[];
 }
 
-export interface Warning {
-  type: "distant_group" | "small_group" | "missing_handicap" | "lone_region";
-  message: string;
-  memberIds: string[];
+/** Two members of a group who do not live in neighboring regions. Regions are display names. */
+export interface DistantPair {
+  first: string;
+  firstRegion: string;
+  second: string;
+  secondRegion: string;
 }
+
+/** What an organizer should check. The page turns the values into a sentence. */
+export type Warning = { memberIds: string[] } & (
+  | { type: "distant_group"; group: number; pairs: DistantPair[] }
+  | { type: "small_group"; group: number; count: number }
+  | { type: "missing_handicap"; name: string }
+  | { type: "lone_region"; name: string; region: string }
+);
 
 export interface Pairings {
   groups: Group[];
@@ -39,7 +49,27 @@ export interface PairingsResponse extends Pairings {
   regions: Region[];
 }
 
-/** Body of a failed request. */
+export type ErrorCode =
+  | "unreadable_file"
+  | "invalid_json"
+  | "missing_members"
+  | "missing_regions"
+  | "bad_month"
+  | "duplicate_region"
+  | "no_neighbors"
+  | "bad_neighbor"
+  | "bad_id"
+  | "duplicate_id"
+  | "bad_name"
+  | "unknown_region"
+  | "unknown_gender"
+  | "unknown_preference"
+  | "bad_handicap"
+  | "women_only_gender"
+  | "unknown";
+
+/** Body of a failed request: what went wrong, and the values to put in the message. */
 export interface ApiError {
-  error: string;
+  code: ErrorCode;
+  params: Record<string, string>;
 }

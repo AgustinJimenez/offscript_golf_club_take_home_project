@@ -35,8 +35,8 @@ To change who is playing, edit `fixtures/members.json` and reload the page. If s
 `npm run check` runs them all. They cover:
 
 - **Pairing:** the rules, this month's data, bad input and a 400-member club.
-- **API:** the results and the error messages, using a real server.
-- **Page:** the warnings and group cards.
+- **API:** the results and the error codes, using a real server.
+- **Page:** the warnings, group cards and error texts.
 
 There are no browser end-to-end tests.
 
@@ -47,9 +47,12 @@ There are no browser end-to-end tests.
 | `apps/api/src/pairing.ts`       | Pairing logic and data checks           |
 | `apps/api/src/loadPairings.ts`  | Reads the data files (on every request) |
 | `apps/web/src/PairingsView.tsx` | Warnings and group cards                |
+| `apps/web/src/en.ts`            | All the wording (react-i18next)         |
 | `packages/shared`               | Types used by both                      |
 
-Stack: TypeScript, Express, React, Vite, Tailwind, Vitest, npm workspaces.
+Stack: TypeScript, Express, React, Vite, Tailwind, react-i18next, Vitest, npm workspaces.
+
+The API returns warnings and errors as codes with values, and the page writes the sentences. It is English only for now.
 
 ## Approach
 

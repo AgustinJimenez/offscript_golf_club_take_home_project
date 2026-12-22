@@ -33,3 +33,6 @@ Brief summary of the conversation with the AI (Claude Code). Commands and their 
 - Fixed remaining typos in both histories and rebuilt session 2 up to the delivery commit.
 - Reviewed the README and chat history, then fixed what was found. Waiting for the push.
 - **Pushed** to GitHub. Delivery done.
+- **Translations:** started. The API will send codes and values; the page builds the text with react-i18next.
+- Translations done and checked in the browser. Not committed yet.
+- Fixed the translation review findings, tests first.

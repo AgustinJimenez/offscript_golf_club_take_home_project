@@ -1,4 +1,5 @@
-import type { Group, Member, Pairings, Region, Warning } from "@offscript/shared";
+import type { ErrorCode, Group, Member, Pairings, Region, Warning } from "@offscript/shared";
+import { DataError } from "./dataError";
 
 const MAX_SIZE = 4;
 const MIN_SIZE = 3;
@@ -27,36 +28,34 @@ const byId = (a: Member, b: Member) => a.id.localeCompare(b.id);
 function validate(members: Member[], regions: Region[]) {
   const links = new Map<string, string[]>();
   for (const { id, neighbors } of regions) {
-    if (links.has(id)) throw new Error(`Duplicate region "${id}"`);
-    if (!Array.isArray(neighbors)) throw new Error(`Region "${id}" has no neighbors list`);
+    if (links.has(id)) throw new DataError("duplicate_region", { region: String(id) });
+    if (!Array.isArray(neighbors)) throw new DataError("no_neighbors", { region: String(id) });
     links.set(id, neighbors);
   }
   for (const region of regions) {
     for (const next of region.neighbors) {
       if (!links.get(next)?.includes(region.id)) {
-        throw new Error(`Region "${region.id}" has a one-way or unknown neighbor "${next}"`);
+        throw new DataError("bad_neighbor", { region: String(region.id), neighbor: String(next) });
       }
     }
   }
 
   const seen = new Set<string>();
   for (const { id, name, region, gender, groupPreference, handicap } of members) {
-    const fail = (problem: string) => {
-      throw new Error(`Member ${id}: ${problem}`);
+    const fail = (code: ErrorCode, value?: unknown) => {
+      throw new DataError(code, { id: String(id), value: String(value) });
     };
-    if (typeof id !== "string" || id === "") fail("id must be a non-empty string");
-    if (seen.has(id)) fail("duplicate id");
+    if (typeof id !== "string" || id === "") fail("bad_id");
+    if (seen.has(id)) fail("duplicate_id");
     seen.add(id);
-    if (typeof name !== "string" || name === "") fail("name must be a non-empty string");
-    if (!links.has(region)) fail(`unknown region "${region}"`);
-    if (!["male", "female"].includes(gender)) fail(`unknown gender "${gender}"`);
+    if (typeof name !== "string" || name === "") fail("bad_name");
+    if (!links.has(region)) fail("unknown_region", region);
+    if (!["male", "female"].includes(gender)) fail("unknown_gender", gender);
     if (!["any", "women_only"].includes(groupPreference)) {
-      fail(`unknown groupPreference "${groupPreference}"`);
+      fail("unknown_preference", groupPreference);
     }
-    if (handicap !== null && !Number.isFinite(handicap)) fail("handicap must be a number or null");
-    if (groupPreference === "women_only" && gender !== "female") {
-      fail("women_only is only supported for women");
-    }
+    if (handicap !== null && !Number.isFinite(handicap)) fail("bad_handicap");
+    if (groupPreference === "women_only" && gender !== "female") fail("women_only_gender");
   }
 }
 
@@ -225,26 +224,31 @@ function improve(groups: Member[][], hops: Hops): Member[][] {
 
 function warnings(groups: Member[][], members: Member[], regions: Region[], hops: Hops): Warning[] {
   const regionName = (id: string) => regions.find((r) => r.id === id)?.name ?? id;
-  const describe = (m: Member) => `${m.name} (${regionName(m.region)})`;
   const found: Warning[] = [];
 
   groups.forEach((group, index) => {
-    const label = `Group ${index + 1}`;
+    const number = index + 1;
     const distant = group
       .flatMap((a, i) => group.slice(i + 1).map((b) => [a, b] as const))
       .filter(([a, b]) => hops(a, b) >= 2);
     if (distant.length > 0) {
-      const pairs = distant.map(([a, b]) => `${describe(a)} and ${describe(b)}`).join("; ");
       found.push({
         type: "distant_group",
-        message: `${label} has members who do not live in neighboring regions: ${pairs}.`,
+        group: number,
+        pairs: distant.map(([a, b]) => ({
+          first: a.name,
+          firstRegion: regionName(a.region),
+          second: b.name,
+          secondRegion: regionName(b.region),
+        })),
         memberIds: [...new Set(distant.flat().map((m) => m.id))],
       });
     }
     if (group.length < MIN_SIZE) {
       found.push({
         type: "small_group",
-        message: `${label} has only ${group.length} member(s).`,
+        group: number,
+        count: group.length,
         memberIds: group.map((m) => m.id),
       });
     }
@@ -252,16 +256,13 @@ function warnings(groups: Member[][], members: Member[], regions: Region[], hops
 
   for (const member of members) {
     if (member.handicap === null) {
-      found.push({
-        type: "missing_handicap",
-        message: `${member.name} has no handicap.`,
-        memberIds: [member.id],
-      });
+      found.push({ type: "missing_handicap", name: member.name, memberIds: [member.id] });
     }
     if (members.filter((m) => m.region === member.region).length === 1) {
       found.push({
         type: "lone_region",
-        message: `${member.name} is the only member in ${regionName(member.region)}.`,
+        name: member.name,
+        region: regionName(member.region),
         memberIds: [member.id],
       });
     }

@@ -20,7 +20,7 @@ const data: PairingsResponse = {
     { members: [member("a"), member("b", { handicap: null })] },
     { members: [member("c", { gender: "female", groupPreference: "women_only" })] },
   ],
-  warnings: [{ type: "missing_handicap", message: "Name b has no handicap.", memberIds: ["b"] }],
+  warnings: [{ type: "missing_handicap", name: "Name b", memberIds: ["b"] }],
 };
 
 describe("PairingsView", () => {
@@ -48,6 +48,41 @@ describe("PairingsView", () => {
   it("marks only the women-only group", () => {
     expect(html.match(/Women only/g)).toHaveLength(1);
     expect(html.indexOf("Women only")).toBeGreaterThan(html.indexOf("Group 2"));
+  });
+
+  it("writes every kind of warning", () => {
+    const all = renderToStaticMarkup(
+      <PairingsView
+        data={{
+          ...data,
+          warnings: [
+            {
+              type: "distant_group",
+              group: 2,
+              pairs: [
+                { first: "Ann", firstRegion: "North", second: "Bea", secondRegion: "South" },
+                { first: "Cat", firstRegion: "East", second: "Dee", secondRegion: "West" },
+              ],
+              memberIds: [],
+            },
+            { type: "small_group", group: 3, count: 1, memberIds: [] },
+            { type: "small_group", group: 4, count: 2, memberIds: [] },
+            { type: "lone_region", name: "Eve", region: "Worcester", memberIds: [] },
+          ],
+        }}
+      />,
+    );
+    expect(all).toContain(
+      "Group 2 has members who do not live in neighboring regions: " +
+        "Ann (North) and Bea (South); Cat (East) and Dee (West).",
+    );
+    expect(all).toContain("Group 3 has only 1 member.");
+    expect(all).toContain("Group 4 has only 2 members.");
+    expect(all).toContain("Eve is the only member in Worcester.");
+  });
+
+  it("counts players and groups", () => {
+    expect(html).toContain("3 players in 2 groups");
   });
 
   it("leaves out the warnings box when there are none", () => {
