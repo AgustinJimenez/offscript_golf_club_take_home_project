@@ -40,3 +40,4 @@ Brief summary of the conversation with the AI (Claude Code). Commands and their 
 - Removed the chat history files with commands and output; the conversation-only files remain.
 - Grouped the web code into `features/pairings` and `i18n`. No behavior change.
 - Moved the error box into its own `ErrorMessage` component, tests first.
+- Reorganized the web components with atomic design.

@@ -1,5 +1,6 @@
 import type { Warning } from "@offscript/shared";
 import { useTranslation } from "react-i18next";
+import { Alert } from "../atoms/Alert";
 
 export function Warnings({ warnings }: { warnings: Warning[] }) {
   const { t } = useTranslation();
@@ -12,13 +13,13 @@ export function Warnings({ warnings }: { warnings: Warning[] }) {
   };
   if (warnings.length === 0) return null;
   return (
-    <section className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-amber-900">
+    <Alert tone="warning">
       <h2 className="font-semibold">{t("warnings.title")}</h2>
       <ul className="mt-1 list-disc pl-5 text-sm">
         {warnings.map((warning, index) => (
           <li key={index}>{text(warning)}</li>
         ))}
       </ul>
-    </section>
+    </Alert>
   );
 }
