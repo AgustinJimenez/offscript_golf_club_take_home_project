@@ -43,3 +43,4 @@ Brief summary of the conversation with the AI (Claude Code). Commands and their 
 - Reorganized the web components with atomic design.
 - Added an endpoint dictionary, a fetch client and TanStack Query.
 - Final review by two Opus agents (code, UI). Fixed: untested error box, status check in the fetch helper, speed test limit, long names on phones, leftovers, outdated doc lines.
+- Chat history of session 2 extended to the final review. Pushed.
