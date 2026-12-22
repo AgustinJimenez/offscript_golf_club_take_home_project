@@ -1,0 +1,57 @@
+import type { Member, PairingsResponse } from "@offscript/shared";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { PairingsView } from "./PairingsView";
+
+const member = (id: string, extra: Partial<Member> = {}): Member => ({
+  id,
+  name: `Name ${id}`,
+  region: "north_shore",
+  handicap: 12,
+  gender: "male",
+  groupPreference: "any",
+  ...extra,
+});
+
+const data: PairingsResponse = {
+  month: "2027-04",
+  regions: [{ id: "north_shore", name: "North Shore", neighbors: [] }],
+  groups: [
+    { members: [member("a"), member("b", { handicap: null })] },
+    { members: [member("c", { gender: "female", groupPreference: "women_only" })] },
+  ],
+  warnings: [{ type: "missing_handicap", message: "Name b has no handicap.", memberIds: ["b"] }],
+};
+
+describe("PairingsView", () => {
+  const html = renderToStaticMarkup(<PairingsView data={data} />);
+
+  it("shows the month in words", () => {
+    expect(html).toContain("April 2027");
+  });
+
+  it("shows warnings above the groups", () => {
+    const warning = html.indexOf("Name b has no handicap.");
+    expect(warning).toBeGreaterThan(-1);
+    expect(warning).toBeLessThan(html.indexOf("Group 1"));
+  });
+
+  it("shows each member with the region name and handicap", () => {
+    expect(html).toContain("Name a");
+    expect(html).toContain("North Shore");
+    expect(html).not.toContain("north_shore");
+    expect(html).toContain("12.0");
+    expect(html).toContain("—");
+    expect(html).toContain("Group 2");
+  });
+
+  it("marks only the women-only group", () => {
+    expect(html.match(/Women only/g)).toHaveLength(1);
+    expect(html.indexOf("Women only")).toBeGreaterThan(html.indexOf("Group 2"));
+  });
+
+  it("leaves out the warnings box when there are none", () => {
+    const clean = renderToStaticMarkup(<PairingsView data={{ ...data, warnings: [] }} />);
+    expect(clean).not.toContain("Warnings");
+  });
+});

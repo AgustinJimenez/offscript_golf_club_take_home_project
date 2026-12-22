@@ -1,6 +1,6 @@
 # Web UI
 
-Status: todo
+Status: done
 
 ## Goal
 
@@ -14,4 +14,5 @@ Show the month's groups and warnings.
 
 ## Notes and progress
 
--
+- 2026-12-22: `App.tsx` (loading, error) and `PairingsView.tsx` (warnings, group cards). Five tests, written first.
+- Checked in the browser: desktop, phone width, error state (faked response). Loading state not seen. The user looked; reworded the distance warning in plain words.
