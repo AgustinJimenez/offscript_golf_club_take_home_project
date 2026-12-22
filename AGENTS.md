@@ -18,6 +18,19 @@ Take-home challenge: generate and display monthly golf foursomes. Full plan in `
 - `apps/api`: Express, pairing logic, Vitest.
 - `apps/web`: React, Vite, Tailwind.
 - `packages/shared`: shared types.
+- ESLint and Prettier; strict TypeScript. `npm run check` must pass before a task is done.
+
+## Commands
+
+- `npm run dev`: api on port 3001, web on port 5173.
+- `npm run check`: lint, format check, typecheck and tests.
+- `npm run build`: production build of the web app.
+
+## Verifying
+
+- Say how a change was verified, and what was not checked.
+- Stop any servers started for testing.
+- Keep TypeScript on 6.0: typescript-eslint does not support 7 yet.
 
 ## Pairing rules
 

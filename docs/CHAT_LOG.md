@@ -12,3 +12,6 @@ Brief summary of the conversation with the AI (Claude Code). Commands and their 
 - **Algorithm:** greedy plus swaps, chosen over the draft's random search because it is easier to explain.
 - **Process:** task files in `agent_tasks/`, rules in `AGENTS.md`, git left for the end, draft code deleted.
 - **Git:** moved up from the final phase to now.
+- **Repo:** created on GitHub and pushed. New rule: no AI author lines in commits, so the first commit was rewritten.
+- **Quality:** ESLint and Prettier, chosen over Biome.
+- **Setup:** moved the project from E: to C: because the E: drive cannot hold workspace links. Workspace setup done and checked.

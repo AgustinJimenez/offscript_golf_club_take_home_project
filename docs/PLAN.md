@@ -97,8 +97,8 @@ Left out: Turborepo, Next.js and TanStack. One page with one request doesn't nee
 
 ## 6. Current state of the folder
 
-- `fixtures/`, `docs/`, `agent_tasks/`, `AGENTS.md`
-- No app code yet. The early draft was deleted.
+- npm workspaces set up (`apps/api`, `apps/web`, `packages/shared`) with ESLint, Prettier and strict TypeScript.
+- Only placeholder code: a health endpoint and a page that shows it. Pairing logic is next.
 - Git repo on GitHub, branch `main`.
 
 Tasks and progress are tracked in `agent_tasks/`.
@@ -106,3 +106,4 @@ Tasks and progress are tracked in `agent_tasks/`.
 ## 7. Notes for the README
 
 - AI got wrong: started writing code before the task and approach had been discussed.
+- AI got wrong: added AI credit lines to the first commit, which I did not want. The commit was rewritten.

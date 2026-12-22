@@ -1,0 +1,7 @@
+dist
+package-lock.json
+fixtures
+docs
+agent_tasks
+AGENTS.md
+CLAUDE.md
