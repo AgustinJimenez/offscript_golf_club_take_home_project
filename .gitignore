@@ -1,3 +1,6 @@
 node_modules/
 dist/
 .env*
+
+# Unedited AI transcripts, contain private data
+docs/chat_history/raw/

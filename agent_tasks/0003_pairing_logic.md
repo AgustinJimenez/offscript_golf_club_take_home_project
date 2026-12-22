@@ -18,4 +18,5 @@ Greedy grouping plus swap improvement, with data checks.
 
 ## Notes and progress
 
--
+- Review 2026-12-22: with groups of 3 or more, the fixtures force at least one two-hop women-only group. Avoiding it needs a twosome. Awaiting a decision.
+- "Done when" says "two or more regions"; it should say "two or more hops".
