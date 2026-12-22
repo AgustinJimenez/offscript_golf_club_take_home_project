@@ -39,3 +39,4 @@ Brief summary of the conversation with the AI (Claude Code). Commands and their 
 - Chat history of session 2 extended to the translations work.
 - Removed the chat history files with commands and output; the conversation-only files remain.
 - Grouped the web code into `features/pairings` and `i18n`. No behavior change.
+- Moved the error box into its own `ErrorMessage` component, tests first.
