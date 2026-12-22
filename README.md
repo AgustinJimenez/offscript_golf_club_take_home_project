@@ -95,4 +95,4 @@ I built this with Claude Code.
 
 ## Chat history
 
-`docs/chat_history/` has the sessions, edited before sharing: my typos fixed, private data masked and some output removed. The review agents ran separately and their logs are not included, and the last session stops before the final commit. `docs/CHAT_LOG.md` is a short summary, and `agent_tasks/` has the notes for each step.
+`docs/chat_history/` has the sessions, edited before sharing: my typos fixed, private data masked and some parts removed. They are the conversation only, without commands or their output. The review agents ran separately and their logs are not included, and the last session stops before the final commit. `docs/CHAT_LOG.md` is a short summary, and `agent_tasks/` has the notes for each step.
