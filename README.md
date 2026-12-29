@@ -63,8 +63,9 @@ When rules conflict, the higher one wins:
 2. Everyone gets placed.
 3. Groups have at least 3 players.
 4. As few groups as possible.
-5. Players live near each other (hops between neighboring regions).
-6. Similar handicaps, only to break ties.
+5. Friends who signed up together play in the same group (one pair, hardcoded for now).
+6. Players live near each other (hops between neighboring regions).
+7. Similar handicaps, only to break ties.
 
 The code builds a first set of groups greedily, women-only groups first and starting with the most isolated players, then swaps and moves players while the result gets better. Women who are happy with any group can join a women-only group if that gives a better result. The same data always gives the same groups.
 
@@ -83,7 +84,9 @@ For this month that is four foursomes and two threesomes. The four `women_only` 
 - Large clubs get slow: roughly 5 to 20 seconds for 400 members, and 500 from about 20 seconds to over a minute, depending on the data.
 - Only some numbers of women are tried in women-only groups. Trying more could give shorter drives on other data.
 - Handicap is only a tiebreaker: the task has no rule for it.
-- Not handled, because the data does not have it: availability, age, friend requests and who played with whom last month.
+- Friends are moved one at a time, so once together they do not change group as a pair. Other pairs, or a month with fewer players, can give longer drives than necessary.
+- A man and a woman who are friends can end up apart although a valid arrangement exists, because joining them takes two swaps.
+- Not handled, because the data does not have it: availability, age and who played with whom last month.
 
 ## What the AI got wrong
 

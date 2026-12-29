@@ -5,6 +5,8 @@ const MAX_SIZE = 4;
 const MIN_SIZE = 3;
 /** Penalty per pair of members, indexed by the hops between their regions. */
 const HOP_PENALTY = [0, 1, 10, 100];
+/** Members who signed up together, by id. Hardcoded until sign-up stores them. */
+const FRIENDS = [["m_001", "m_016"]];
 
 type Hops = (a: Member, b: Member) => number;
 
@@ -165,16 +167,21 @@ function score(group: Member[], hops: Hops): [number, number] {
 const allowed = (group: Member[]) =>
   !group.some(isWomenOnly) || group.every((m) => m.gender === "female");
 
+/** Friend pairs with only one of the two in this group. */
+const splitFriends = (group: Member[]) =>
+  FRIENDS.filter((friends) => group.filter((m) => friends.includes(m.id)).length === 1).length;
+
 /** Compares lists of numbers, first difference wins. Negative means `a` is better. */
 function compare(a: number[], b: number[]) {
   const i = a.findIndex((value, index) => value !== b[index]);
   return i === -1 ? 0 : a[i]! - b[i]!;
 }
 
-/** [distance penalty, handicap spread] added up over the groups. */
-function totals(groups: Member[][], hops: Hops): [number, number] {
+/** [split friends, distance penalty, handicap spread] added up over the groups. */
+function totals(groups: Member[][], hops: Hops): number[] {
   const scores = groups.map((group) => score(group, hops));
   return [
+    groups.reduce((sum, group) => sum + splitFriends(group), 0),
     scores.reduce((sum, [distance]) => sum + distance, 0),
     scores.reduce((sum, [, spread]) => sum + spread, 0),
   ];

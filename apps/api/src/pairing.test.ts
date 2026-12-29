@@ -71,7 +71,7 @@ describe("pair with the fixtures", () => {
     expect(ofType(result, "distant_group")).toEqual([
       {
         type: "distant_group",
-        group: 2,
+        group: 3,
         pairs: [
           {
             first: "Sarah Kelleher",
@@ -104,13 +104,52 @@ describe("pair with the fixtures, exact groups", () => {
   it("returns the best known arrangement", () => {
     const found = pair(members, regions).groups.map((g) => g.members.map((m) => m.id.slice(2)));
     expect(found).toEqual([
-      ["001", "002", "003", "005"],
+      ["001", "016", "018"],
+      ["002", "003", "005"],
       ["004", "007", "015", "022"],
       ["006", "008", "009", "010"],
       ["011", "012", "013", "014"],
-      ["016", "018", "021"],
-      ["017", "019", "020"],
+      ["017", "019", "020", "021"],
     ]);
+  });
+});
+
+describe("pair keeps friends together", () => {
+  // The hardcoded pair: Mike Sullivan (m_001) and Brian Costa (m_016).
+  const together = (result: Pairings) =>
+    result.groups.some(
+      (g) => g.members.filter((m) => ["m_001", "m_016"].includes(m.id)).length === 2,
+    );
+
+  it("puts the two friends in the same group", () => {
+    expect(together(pair(members, regions))).toBe(true);
+  });
+
+  it("does not break women_only to do it", () => {
+    const club = [
+      member("m_001", { gender: "female", groupPreference: "women_only" }),
+      member("m_002", { gender: "female" }),
+      member("m_003", { gender: "female" }),
+      member("m_016"),
+      member("m_017"),
+      member("m_018"),
+    ];
+    const result = pair(club, regions);
+    expect(womenOnlyRespected(result)).toBe(true);
+    expect(together(result)).toBe(false);
+  });
+
+  it("does not add a group to do it", () => {
+    // Together, the nine women would need three groups of 3 and the men a fourth one.
+    const club = [
+      member("m_001", { gender: "female", groupPreference: "women_only" }),
+      member("m_016", { gender: "female" }),
+      ...many(7, "w", { gender: "female", groupPreference: "women_only" }),
+      ...many(3, "x"),
+    ];
+    const result = pair(club, regions);
+    expect(sizes(result)).toEqual([4, 4, 4]);
+    expect(together(result)).toBe(false);
   });
 });
 

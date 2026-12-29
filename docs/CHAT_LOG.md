@@ -50,3 +50,6 @@ Brief summary of the conversation with the AI (Claude Code). Commands and their 
 - Fixed the raw error for a `null` or non-object entry in `members` or `regions`, tests first.
 - Made a private Claude Motion video on golf basics and the pairing steps, to prepare the demo. Not part of the repo.
 - An Opus agent reviewed the demo video; its fixes were applied, not yet checked visually.
+- **Friends rule:** investigated and tried on a throwaway copy (task 0013). Waiting for approval; no app code changed.
+- Friends rule added, tests first: split friends now count before distance. Checks and build pass.
+- Two Opus agents reviewed the friends rule. Fixed the docs, added a test and renamed a variable; limits noted in task 0013.

@@ -74,12 +74,12 @@ Rechecked for group size (league and membership pages): nothing on odd numbers, 
 What it suggests (our inference):
 
 - Skill level matters to the club, so handicap as a tiebreaker is reasonable.
-- Availability, age and friend requests are not in the fixtures: out of scope, worth listing in the README.
+- Availability, age and friend requests are not in the fixtures: out of scope, worth listing in the README. (Friends were added later, see task 0013.)
 - The task has no leagues or mixed-group requirement, so follow the task's rules, not the club's.
 
 ## 5. Decisions
 
-**Rule priority** when rules conflict: `women_only` > everyone placed > groups of at least 3 > as few groups as possible > proximity > handicap. So with three members in each of four regions, the result is three mixed foursomes, not four local threesomes.
+**Rule priority** when rules conflict: `women_only` > everyone placed > groups of at least 3 > as few groups as possible > friends (added in task 0013) > proximity > handicap. So with three members in each of four regions, the result is three mixed foursomes, not four local threesomes.
 
 **Algorithm:** score each arrangement with penalties; build groups greedily, then swap members while the score improves. Replaces the draft's random search.
 
