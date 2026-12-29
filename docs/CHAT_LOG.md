@@ -45,3 +45,4 @@ Brief summary of the conversation with the AI (Claude Code). Commands and their 
 - Final review by two Opus agents (code, UI). Fixed: untested error box, status check in the fetch helper, speed test limit, long names on phones, leftovers, outdated doc lines.
 - Chat history of session 2 extended to the final review. Pushed.
 - Added the original brief from the gist to the end of the README.
+- Made a private animated explainer page of the basics and the pairing steps, using steps recorded from the real code. Not part of the repo.
