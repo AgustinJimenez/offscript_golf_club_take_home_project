@@ -48,3 +48,5 @@ Brief summary of the conversation with the AI (Claude Code). Commands and their 
 - Made a private animated explainer page of the basics and the pairing steps, using steps recorded from the real code. Not part of the repo.
 - Health check: checks and build pass, app and random data tests fine. Two small gaps noted in task 0011; no app code changed.
 - Fixed the raw error for a `null` or non-object entry in `members` or `regions`, tests first.
+- Made a private Claude Motion video on golf basics and the pairing steps, to prepare the demo. Not part of the repo.
+- An Opus agent reviewed the demo video; its fixes were applied, not yet checked visually.
