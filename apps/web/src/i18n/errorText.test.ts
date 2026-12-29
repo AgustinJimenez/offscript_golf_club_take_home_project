@@ -10,7 +10,15 @@ describe("errorText", () => {
   });
 
   it("leaves no placeholder unfilled", () => {
-    const params = { id: "1", value: "2", region: "3", neighbor: "4", file: "5", message: "6" };
+    const params = {
+      id: "1",
+      value: "2",
+      region: "3",
+      neighbor: "4",
+      file: "5",
+      message: "6",
+      position: "7",
+    };
     for (const code of Object.keys(en.errors) as ErrorCode[]) {
       expect(errorText({ code, params })).not.toMatch(/\{\{|errors\./);
     }

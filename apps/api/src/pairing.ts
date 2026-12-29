@@ -26,6 +26,17 @@ const byId = (a: Member, b: Member) => a.id.localeCompare(b.id);
 
 /** The data is read from JSON, so the types are not guaranteed: check the values too. */
 function validate(members: Member[], regions: Region[]) {
+  // Checked first: the loops below read fields, which fails on `null`.
+  const requireObjects = (entries: unknown[], code: ErrorCode) => {
+    entries.forEach((entry, index) => {
+      if (typeof entry !== "object" || entry === null) {
+        throw new DataError(code, { position: String(index + 1) });
+      }
+    });
+  };
+  requireObjects(regions, "bad_region");
+  requireObjects(members, "bad_member");
+
   const links = new Map<string, string[]>();
   for (const { id, neighbors } of regions) {
     if (links.has(id)) throw new DataError("duplicate_region", { region: String(id) });

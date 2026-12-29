@@ -61,6 +61,8 @@ export type ErrorCode =
   | "missing_members"
   | "missing_regions"
   | "bad_month"
+  | "bad_region"
+  | "bad_member"
   | "duplicate_region"
   | "no_neighbors"
   | "bad_neighbor"

@@ -46,3 +46,5 @@ Brief summary of the conversation with the AI (Claude Code). Commands and their 
 - Chat history of session 2 extended to the final review. Pushed.
 - Added the original brief from the gist to the end of the README.
 - Made a private animated explainer page of the basics and the pairing steps, using steps recorded from the real code. Not part of the repo.
+- Health check: checks and build pass, app and random data tests fine. Two small gaps noted in task 0011; no app code changed.
+- Fixed the raw error for a `null` or non-object entry in `members` or `regions`, tests first.

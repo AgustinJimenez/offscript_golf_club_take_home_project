@@ -59,8 +59,15 @@ describe("GET /api/pairings", () => {
       { id: "m1", value: "cape_cod" },
     ],
     [
-      "an unexpected failure",
+      "an empty member entry",
       '{ "month": "2027-04", "members": [null] }',
+      "bad_member",
+      { position: "1" },
+    ],
+    [
+      "an unexpected failure",
+      // An id that cannot be turned into text breaks the check itself.
+      '{ "month": "2027-04", "members": [{ "id": { "toString": 1 } }] }',
       "unknown",
       { message: expect.stringMatching(/^Cannot /) as string },
     ],

@@ -182,6 +182,16 @@ describe("pair rejects bad data", () => {
     expect(failure(run)).toMatchObject({ code, params });
   });
 
+  it.each([null, "Mike"])("a member entry that is %s", (entry) => {
+    const run = () => pair([member("m1"), entry as unknown as Member], regions);
+    expect(failure(run)).toMatchObject({ code: "bad_member", params: { position: "2" } });
+  });
+
+  it.each([null, "Boston"])("a region entry that is %s", (entry) => {
+    const run = () => pair([member("m1")], [regions[0]!, entry as unknown as Region]);
+    expect(failure(run)).toMatchObject({ code: "bad_region", params: { position: "2" } });
+  });
+
   it.each([undefined, "", 7])("a member id of %s", (id) => {
     const run = () => pair([member("m1", { id } as Partial<Member>)], regions);
     expect(failure(run)).toMatchObject({ code: "bad_id" });

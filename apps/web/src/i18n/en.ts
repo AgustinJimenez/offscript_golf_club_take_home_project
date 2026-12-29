@@ -35,6 +35,8 @@ export const en = {
     missing_members: 'members.json needs "month" and "members"',
     missing_regions: 'regions.json needs "regions"',
     bad_month: 'members.json "month" must look like "2027-04"',
+    bad_region: "regions.json: region number {{position}} must be an object",
+    bad_member: "members.json: member number {{position}} must be an object",
     duplicate_region: 'Duplicate region "{{region}}"',
     no_neighbors: 'Region "{{region}}" has no neighbors list',
     bad_neighbor: 'Region "{{region}}" has a one-way or unknown neighbor "{{neighbor}}"',
